@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwarkadhish Imitation</title>
+    <style>
+        :root {
+            --maroon: #4a0e1f;
+            --maroon-dark: #320713;
+            --gold: #f5d08a;
+            --gold-dark: #b8860b;
+            --bg: #fdfbf7;
+            --card-border: #eadbc0;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: #2b2220; }
+
+        /* Top Announcement Bar */
+        .top-bar {
+            background: var(--maroon-dark);
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .top-bar a { color: var(--gold); text-decoration: none; font-weight: 700; }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            color: var(--maroon);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+            box-shadow: 0 2px 8px rgba(74, 14, 31, 0.08);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--maroon), #7c1c36);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 16px;
+            border: 1px solid var(--gold-dark);
+        }
+        .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
+        .brand-sub { font-size: 11px; color: var(--gold-dark); font-weight: 600; }
+
+        .header-btns { display: flex; gap: 8px; align-items: center; }
+        .cart-btn, .admin-btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .cart-btn { background: var(--maroon); color: var(--gold); }
+        .admin-btn { background: #fff7e6; color: var(--maroon); border: 1px solid var(--gold-dark); }
+        .admin-btn.logged-in { background: #25D366; color: #fff; border-color: #25D366; }
+
+        /* Admin Banner */
+        #admin-bar {
+            display: none;
+            background: #fff3cd;
+            color: #664d03;
+            padding: 10px 16px;
+            text-align: center;
+            border-bottom: 1px solid #ffe69c;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        #admin-bar button {
+            margin-left: 8px;
+            padding: 6px 12px;
+            background: var(--maroon);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* DGP Banner Box */
+        .hero-wrap { max-width: 1200px; margin: 18px auto 0; padding: 0 15px; }
+        .custom-photo-box {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--gold-dark);
+            background: #0c2340;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        }
+        .custom-photo-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            max-width: 1200px;
+            margin: 18px auto 0;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #fdf2d6;
+            color: var(--maroon);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .feature-card h3 { font-size: 15px; color: var(--maroon); margin-bottom: 3px; }
+        .feature-card p { font-size: 12px; color: #665a55; line-height: 1.4; }
+
+        /* Categories Bar */
+        .categories {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 12px 15px;
+            white-space: nowrap;
+        }
+        .cat-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--gold-dark);
+            background: #fff;
+            color: var(--maroon);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        .cat-btn.active, .cat-btn:hover { background: var(--maroon); color: var(--gold); border-color: var(--maroon); }
+
+        /* Products Grid */
+        .container { max-width: 1200px; margin: 14px auto 40px; padding: 0 15px; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .card img { width: 100%; height: 225px; object-fit: cover; background: #0c2340; }
+        .card-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-cat { font-size: 11px; color: var(--gold-dark); font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
+        .card-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #222; }
+        .card-price { font-size: 18px; color: var(--maroon); font-weight: 800; margin-bottom: 12px; }
+        .btn-group { display: flex; gap: 8px; }
+        .btn { flex: 1; padding: 9px; border: none; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 12px; }
+        .btn-cart { background: var(--gold); color: var(--maroon); }
+        .btn-buy { background: var(--maroon); color: #fff; }
+        .btn-delete {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Modal / Popup */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 200; justify-content: center; align-items: center; }
+        .modal-content {
+            background: #fff;
+            padding: 22px;
+            border-radius: 14px;
+            width: 92%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #666; }
+        .modal h2 { color: var(--maroon); margin-bottom: 14px; font-size: 19px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 13px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+        .primary-btn {
+            width: 100%;
+            background: var(--maroon);
+            color: var(--gold);
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            background: #25D366;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; font-size: 14px; }
+        .remove-btn { color: #dc3545; cursor: pointer; font-weight: 700; border: none; background: none; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <span>📞 <a href="tel:+919429942135">+91 9429942135</a></span>
+    <span>✨ DWARKADHISH IMITATION — WHOLESALE & RETAIL</span>
+</div>
+
+<header>
+    <div class="brand">
+        <div class="brand-badge">DI</div>
+        <div>
+            <div class="brand-title">DWARKADHISH IMITATION</div>
+            <div class="brand-sub">Elegance For Every You</div>
+        </div>
+    </div>
+    <div class="header-btns">
+        <button class="admin-btn" id="admin-toggle-btn" onclick="handleAdminClick()">🔒 એડમિન</button>
+        <button class="cart-btn" onclick="openCart()">🛒 કાર્ટ (<span id="cart-count">0</span>)</button>
+    </div>
+</header>
+
+<div id="admin-bar">
+    એડમિન મોડ ચાલુ છે |
+    <button onclick="openAddProductModal()">➕ નવી જ્વેલરી ઉમેરો</button>
+    <button style="background:#dc3545;" onclick="logoutAdmin()">લોગઆઉટ</button>
+</div>
+
+<!-- DGP Banner (તમારો મોકલેલો ફોટો અહીં દેખાશે) -->
+<div class="hero-wrap">
+    <div class="custom-photo-box">
+        <img id="custom-box-photo" src="dgp-banner.png" alt="DGP Dwarkadhish Imitation Banner">
+    </div>
+</div>
+
+<section class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">🏅</div>
+        <div>
+            <h3>Premium Finish</h3>
+            <p>Crafted with fine plating & stones</p>
+        </div>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div>
+            <h3>Direct Pricing</h3>
+            <p>Best retail & wholesale rates</p>
+        </div>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <div>
+            <h3>Safe Dispatch</h3>
+            <p>Secure packaging & shipping</p>
+        </div>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <div>
+            <h3>Custom Orders</h3>
+            <p>Instant WhatsApp inquiry & booking</p>
+        </div>
+    </div>
+</section>
+
+<div class="categories" id="category-bar"></div>
+
+<div class="container" id="products-section">
+    <div class="products-grid" id="products-container"></div>
+</div>
+
+<!-- Admin Login -->
+<div class="modal" id="admin-login-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('admin-login-modal')">&times;</span>
+        <h2>🔒 એડમિન લોગિન</h2>
+        <form onsubmit="loginAdmin(event)">
+            <div class="form-group">
+                <label>એડમિન પાસવર્ડ</label>
+                <input type="password" id="admin-pass-input" required placeholder="એડમિન પાસવર્ડ નાખો">
+            </div>
+            <button type="submit" class="primary-btn">લોગિન કરો</button>
+        </form>
+    </div>
+</div>
+
+<!-- Add Product -->
+<div class="modal" id="add-product-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('add-product-modal')">&times;</span>
+        <h2>➕ નવી જ્વેલરી ઉમેરો</h2>
+        <form onsubmit="addNewProduct(event)">
+            <div class="form-group">
+                <label>પ્રોડક્ટનું નામ *</label>
+                <input type="text" id="new-name" required placeholder="દા.ત. ગોલ્ડ પ્લેટેડ નેકલેસ">
+            </div>
+            <div class="form-group">
+                <label>કેટેગરી પસંદ કરો *</label>
+                <select id="new-category" required></select>
+            </div>
+            <div class="form-group">
+                <label>ભાવ (₹) *</label>
+                <input type="number" id="new-price" required placeholder="દા.ત. 999">
+            </div>
+            <div class="form-group">
+                <label>ફોટો અપલોડ કરો (ફોન/કોમ્પ્યુટરમાંથી)</label>
+                <input type="file" id="new-img-file" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>અથવા ફોટો લિંક (URL) નાખો</label>
+                <input type="url" id="new-img-url" placeholder="https://...">
+            </div>
+            <button type="submit" class="primary-btn">સ્ટોરમાં ઉમેરો</button>
+        </form>
+    </div>
+</div>
+
+<!-- Cart -->
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('cart-modal')">&times;</span>
+        <h2>તમારું કાર્ટ</h2>
+        <div id="cart-items"></div>
+        <h3 style="margin-top: 15px; text-align: right;">કુલ રકમ: ₹<span id="cart-total">0</span></h3>
+        <button class="primary-btn" onclick="checkoutFromCart()">ઓર્ડર કરવા આગળ વધો</button>
+    </div>
+</div>
+
+<!-- Address & WhatsApp Order -->
+<div class="modal" id="order-modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('order-modal')">&times;</span>
+        <h2>એડ્રેસ અને ઓર્ડર વિગત</h2>
+        <div id="order-summary" style="background: #f9f6f0; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 14px;"></div>
+        <form id="order-form" onsubmit="sendWhatsApp(event)">
+            <div class="form-group">
+                <label>પૂરું નામ *</label>
+                <input type="text" id="cust-name" required placeholder="તમારું નામ લખો">
+            </div>
+            <div class="form-group">
+                <label>મોબાઈલ નંબર *</label>
+                <input type="tel" id="cust-phone" required placeholder="10 અંકનો મોબાઈલ નંબર">
+            </div>
+            <div class="form-group">
+                <label>પૂરું એડ્રેસ *</label>
+                <textarea id="cust-address" rows="3" required placeholder="મકાન નં, શેરી/સોસાયટી, વિસ્તાર"></textarea>
+            </div>
+            <div class="form-group">
+                <label>શહેર અને પિનકોડ *</label>
+                <input type="text" id="cust-city" required placeholder="દા.ત. રાજકોટ - 360001">
+            </div>
+            <button type="submit" class="whatsapp-btn">📲 WhatsApp પર ઓર્ડર મોકલો</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const SHOP_NAME = "Dwarkadhish Imitation";
+    const SELLER_WHATSAPP_NUMBER = "919429942135";
+    const ADMIN_PASSWORD = "Gbgamara@78";
+    const CUSTOM_BOX_PHOTO = "dgp-banner.png";
+
+    let isAdmin = false;
+    let activeCategory = "બધી જ્વેલરી";
+
+    const categories = [
+        "બધી જ્વેલરી", "નેકલેસ", "રિંગ", "પેન્ડલ", "ઇયરિંગ્સ", "બ્રેસલેટ",
+        "બંગડી", "મંગળસૂત્ર", "પાયલ", "નથણી", "માંગ ટીકા",
+        "કમરબંધ", "ચેઈન", "બ્રાઇડલ સેટ", "ચોકર", "અંગૂઠી સેટ"
+    ];
+
+    const defaultProducts = [
+        { id: 1, name: "ગોલ્ડ પ્લેટેડ નેકલેસ", category: "નેકલેસ", price: 1299, img: CUSTOM_BOX_PHOTO },
+        { id: 2, name: "ડાયમંડ લુક રિંગ", category: "રિંગ", price: 399, img: CUSTOM_BOX_PHOTO },
+        { id: 3, name: "હાર્ટ શેપ પેન્ડલ", category: "પેન્ડલ", price: 299, img: CUSTOM_BOX_PHOTO }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("dwarkadhish_products")) || defaultProducts;
+    let cart = [];
+    let currentOrderItems = [];
+
+    function saveProducts() {
+        localStorage.setItem("dwarkadhish_products", JSON.stringify(products));
+    }
+
+    const catBar = document.getElementById("category-bar");
+    const catSelect = document.getElementById("new-category");
+    categories.forEach((cat, index) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (index === 0 ? " active" : "");
+        btn.innerText = cat;
+        btn.onclick = () => {
+            activeCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            displayProducts(cat);
+        };
+        catBar.appendChild(btn);
+
+        if (index > 0) {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.innerText = cat;
+            catSelect.appendChild(opt);
+        }
+    });
+
+    function displayProducts(filterCat) {
+        const container = document.getElementById("products-container");
+        container.innerHTML = "";
+        const filtered = filterCat === "બધી જ્વેલરી"
+            ? products
+            : products.filter(p => p.category === filterCat);
+
+        if (filtered.length === 0) {
+            container.innerHTML = "<p style='grid-column: 1/-1; text-align:center; padding: 30px;'>આ કેટેગરીમાં હમણાં કોઈ પ્રોડક્ટ નથી.</p>";
+            return;
+        }
+
+        filtered.forEach(p => {
+            const deleteBtnHtml = isAdmin
+                ? `<button class="btn-delete" onclick="deleteProduct(${p.id})">🗑️ ડિલીટ</button>`
+                : "";
+
+            container.innerHTML += `
+                <div class="card">
+                    ${deleteBtnHtml}
+                    <img src="${p.img || CUSTOM_BOX_PHOTO}" alt="${p.name}">
+                    <div class="card-body">
+                        <div>
+                            <div class="card-cat">${p.category}</div>
+                            <div class="card-title">${p.name}</div>
+                            <div class="card-price">₹${p.price}</div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-cart" onclick="addToCart(${p.id})">કાર્ટમાં ઉમેરો</button>
+                            <button class="btn btn-buy" onclick="buyNow(${p.id})">બાય નાઉ</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function handleAdminClick() {
+        if (isAdmin) openAddProductModal();
+        else document.getElementById("admin-login-modal").style.display = "flex";
+    }
+
+    function loginAdmin(e) {
+        e.preventDefault();
+        const entered = document.getElementById("admin-pass-input").value;
+        if (entered === ADMIN_PASSWORD) {
+            isAdmin = true;
+            document.getElementById("admin-bar").style.display = "block";
+            const btn = document.getElementById("admin-toggle-btn");
+            btn.innerText = "🔓 એડમિન";
+            btn.classList.add("logged-in");
+            document.getElementById("admin-pass-input").value = "";
+            closeModal("admin-login-modal");
+            displayProducts(activeCategory);
+        } else {
+            alert("ખોટો પાસવર્ડ!");
+        }
+    }
+
+    function logoutAdmin() {
+        isAdmin = false;
+        document.getElementById("admin-bar").style.display = "none";
+        const btn = document.getElementById("admin-toggle-btn");
+        btn.innerText = "🔒 એડમિન";
+        btn.classList.remove("logged-in");
+        displayProducts(activeCategory);
+    }
+
+    function openAddProductModal() {
+        document.getElementById("add-product-modal").style.display = "flex";
+    }
+
+    function addNewProduct(e) {
+        e.preventDefault
